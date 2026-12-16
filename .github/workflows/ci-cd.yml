@@ -1,0 +1,71 @@
+name: FounderOS CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install backend dependencies & run pytest
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt
+          PYTHONPATH=. pytest -v tests/
+          python infra/verify_deployment_configs.py
+
+      - name: Set up Node 20 & build frontend
+        working-directory: frontend
+        run: |
+          npm ci || npm install
+          npm run build
+
+  deploy-aws-ecs:
+    needs: test-and-build
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION || 'ap-south-1' }}
+
+      - name: Login to Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build and push images to ECR
+        env:
+          REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          docker build -f backend/Dockerfile -t $REGISTRY/founderos-backend:$IMAGE_TAG -t $REGISTRY/founderos-backend:latest .
+          docker push $REGISTRY/founderos-backend:$IMAGE_TAG
+          docker push $REGISTRY/founderos-backend:latest
+
+          docker build -f frontend/Dockerfile -t $REGISTRY/founderos-frontend:$IMAGE_TAG -t $REGISTRY/founderos-frontend:latest .
+          docker push $REGISTRY/founderos-frontend:$IMAGE_TAG
+          docker push $REGISTRY/founderos-frontend:latest
+
+      - name: Force new ECS Fargate deployment
+        run: |
+          aws ecs update-service --cluster founderos-prod --service founderos-backend --force-new-deployment
+          aws ecs update-service --cluster founderos-prod --service founderos-worker-io --force-new-deployment
+          aws ecs update-service --cluster founderos-prod --service founderos-worker-ml --force-new-deployment
+          aws ecs update-service --cluster founderos-prod --service founderos-frontend --force-new-deployment
