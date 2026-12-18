@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FounderOS — AI Cash-Flow & Working Capital Action Copilot</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #02050b;
+      --card: rgba(16, 22, 34, 0.78);
+      --border: rgba(255, 255, 255, 0.16);
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(148, 163, 184, 0.14), transparent), var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .shell {
+      max-width: 880px;
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: var(--card);
+      backdrop-filter: blur(20px);
+      padding: 36px;
+      box-shadow: 0 30px 90px -20px rgba(0, 0, 0, 0.9);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 24px;
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: conic-gradient(from 215deg at 50% 50%, #090b0f 0deg, #64748b 50deg, #e2e8f0 105deg, #0f172a 170deg, #07090d 230deg, #94a3b8 300deg, #090b0f 360deg);
+    }
+    h1 { margin: 0; font-size: 26px; letter-spacing: -0.02em; }
+    .sub { margin: 6px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .card {
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 16px;
+    }
+    .card h2 { margin: 0 0 6px; font-size: 14px; color: #fff; }
+    .card p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .note {
+      margin-top: 24px;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      background: rgba(56, 189, 248, 0.06);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+    code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 11px;
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="brand">
+      <div class="badge">F</div>
+      <div>
+        <h1>FounderOS</h1>
+        <p class="sub">AI-Powered Cash-Flow &amp; Working Capital Action Copilot for MSMEs</p>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>56-Day Cash Position Range</h2>
+        <p>Prophet &amp; rolling-baseline cash-flow forecasting with p10–p90 confidence cones, 21-day high-confidence radar, and inflow haircut stress-testing.</p>
+      </div>
+      <div class="card">
+        <h2>Bilingual Voice &amp; Chat Copilot</h2>
+        <p>Hindi &amp; English neural voice (Whisper + Edge-TTS) with strict numeric/unit grounding and searchable named conversation history.</p>
+      </div>
+      <div class="card">
+        <h2>Daily Pulse &amp; WhatsApp Reports</h2>
+        <p>Day-to-night trend markers, automated WhatsApp business reports, downloadable HTML summaries, and DPDP consent controls.</p>
+      </div>
+      <div class="card">
+        <h2>Admin Release Versioning</h2>
+        <p>Play Store–style monthly updates, market updates, hotfixes, and module feature flags via the Releases Console.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>Running the Full Stack:</strong> GitHub Pages serves static previews only. To run the interactive Next.js frontend and FastAPI backend locally, run <code>docker compose up --build</code> (Frontend at <code>http://localhost:3000</code>, API Docs at <code>http://localhost:8000/docs</code>), or deploy <code>frontend/</code> to Vercel and <code>backend/</code> to Railway/Render.
+    </div>
+  </main>
+</body>
+</html>
