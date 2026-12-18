@@ -32,7 +32,11 @@ async def lifespan(app: FastAPI):
             conn.execute(
                 text("CREATE INDEX IF NOT EXISTS ix_chat_messages_session_id ON chat_messages(session_id)")
             )
-    if settings.app_env != "testing" and "PYTEST_CURRENT_TEST" not in os.environ:
+    if (
+        settings.app_env != "testing"
+        and "PYTEST_CURRENT_TEST" not in os.environ
+        and os.getenv("WHISPER_WARMUP", "false").lower() == "true"
+    ):
         threading.Thread(target=chat._warm_whisper, daemon=True).start()
     yield
 
